@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from primvaria_contract import usdz
+from primvaria_contract import simready, usdz
 
 from . import __version__, moisture
 from .contract import ENGINES, engine_list
@@ -33,6 +33,14 @@ VARIATION_HELP = {
     "roundness": "facets and edge rounding drawn (off: median values)",
     "mineralogy": "mineral and tint drawn (off: dominant mineral)",
     "orientation": "random orientation (off: all aligned)",
+}
+
+
+# SimReady (PRV-66): what each grain is, for the export's metadata. Wikidata codes checked
+# by hand; a preset without a closer item keeps the general one (granular material).
+SIMREADY = {"grain": ("granular material", "Q1155083", (1.0, 0.0, 0.0))}
+SIMREADY_PRESETS = {
+    p: ("sand", "Q34679", (1.0, 0.0, 0.0)) for p in ("beach_sand", "dune_sand", "volcanic_sand")
 }
 
 
@@ -72,6 +80,7 @@ def _positive_int(text: str) -> int:
 
 
 def _cmd_generate(args) -> int:
+    simready.check_arguments(args)
     off = set(VARIATION_HELP) if args.nominal else set(args.no_vary)
     var = Variations(**{k: getattr(args, k) and k not in off for k in VARIATION_HELP}, moisture=args.moisture)
     if args.moisture and not moisture_applies(args.preset):
@@ -93,6 +102,14 @@ def _cmd_generate(args) -> int:
     if args.usdz:
         for package in usdz.package_pack(out):
             print(f"package {package}")
+    if args.simready:
+        files = simready.export_pack(
+            out,
+            author=args.author,
+            license=args.license,
+            describe=simready.by_class(SIMREADY, SIMREADY_PRESETS),
+        )
+        print(f"simready: {len(files)} assets in {Path(out) / 'simready'}")
     return 0
 
 
@@ -244,6 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also write the pack's file as one .usdz package, with what it depends on and its engine layers",
     )
+    simready.add_arguments(g)
     g.set_defaults(func=_cmd_generate)
 
     r = sub.add_parser("render", help="shape sheet, mixed preview and metrics chart (needs [render])")

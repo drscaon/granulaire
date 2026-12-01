@@ -14,6 +14,7 @@ Part of the [Granulaire](../README.md) documentation.
 | `--seed S` / `seed=S` | 1 | random seed; the same options and seed give the same scene |
 | `--engines LIST` / `write_outputs(…, engines=…)` | `physx,omniphysics,newton` | engine layers written beside the file, comma-separated, or `none`; Granulaire writes the Newton one, and the OmniPhysics one for deformable presets, see [Newton layer](openusd.md#newton-layer) |
 | `--usdz` / `primvaria_contract.usdz.package(file)` | off | also write the pile's file as one `.usdz` package: the file as root layer, the textures and files it references inside, its engine layers beside it in the package (`<name>.usdz[<name>_newton.usda]`); the pack's tables do not list packages |
+| `--simready --author NAME --license ID` | off | also export each distinct asset of the pack alone in NVIDIA's SimReady layout (profile Robotics-Prop 5.0.0, the asset check of Isaac Sim) in `<out>/simready/<asset>/`: the asset at the origin, its textures, metadata `<asset>.json` (author, licence, category and Wikidata code, mass, extents), a thumbnail; refused without author and licence, which the export does not invent (one asset per distinct grain shape; copies are the same asset) |
 
 `--shapes` and `--copies` must be at least 1. Turning shuffling off changes
 only which shape goes in which slot: shapes, positions and orientations stay

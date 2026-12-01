@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "granulaire"
-version = "0.7.0b1"
+version = "0.8.0b1"
 description = "Realistic granular assets generator for Physical AI: procedural grains with measured shape, mass and moisture, exported to OpenUSD for robot simulation and synthetic perception data."
 readme = "README.md"
 license = "MIT"
@@ -25,7 +25,7 @@ dependencies = [
     "scikit-image>=0.21",
     "trimesh>=4.0",
     "usd-core>=26.5",  # the OpenUSD validators load from 26.5 on (see README)
-    "primvaria-contract>=0.5.0b1",  # the contract code shared by the four generators
+    "primvaria-contract>=0.6.0b1",  # the contract code shared by the four generators
 ]
 
 [project.optional-dependencies]
