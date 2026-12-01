@@ -86,3 +86,11 @@ def test_render(tmp_path):
     gallery = tmp_path / "gallery.png"
     assert main(["render-gallery", str(folder), "--grains", "2", "--output", str(gallery)]) == 0
     assert gallery.stat().st_size > 0
+
+
+def test_count_is_the_number_of_shapes_and_shapes_still_works():
+    from granulaire.cli import build_parser
+
+    parser = build_parser()
+    assert parser.parse_args(["generate", "--count", "7"]).shapes == 7
+    assert parser.parse_args(["generate", "--shapes", "7"]).shapes == 7

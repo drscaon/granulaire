@@ -101,7 +101,7 @@ OpenUSD file only, and must settle:
 
 ```bash
 pip install "granulaire[sim]"                 # MuJoCo
-granulaire generate --preset crushed_gravel --shapes 20 --copies 2 --moisture
+granulaire generate --preset crushed_gravel --count 20 --copies 2 --moisture
 granulaire sim-test output/crushed_gravel     # MuJoCo
 granulaire blender-test output/crushed_gravel # Blender (bpy module, Python 3.13, or blender on the PATH)
 ```

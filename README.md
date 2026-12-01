@@ -112,7 +112,7 @@ tests both 26.5 and the newest release.
 ```bash
 granulaire list
 granulaire generate --preset beach_sand          # 100 shapes × 5 copies, shuffled
-granulaire generate --preset beach_sand --shapes 20 --copies 10 --no-shuffle --seed 3
+granulaire generate --preset beach_sand --count 20 --copies 10 --no-shuffle --seed 3
 granulaire generate --preset beach_pebbles --moisture --moisture-weights 0,20,50,30
 granulaire generate --preset rounded_gravel --no-vary size,orientation
 granulaire render output/beach_sand output/crushed_gravel
