@@ -1,7 +1,7 @@
 """Command-line interface.
 
 granulaire list
-granulaire generate --preset beach_sand [--shapes 100] [--copies 5] [--no-shuffle] [--seed 1]
+granulaire generate --preset beach_sand [--count 100] [--copies 5] [--no-shuffle] [--seed 1]
                   [--no-size] [--no-shape] [--no-roundness] [--no-mineralogy]
                   [--no-orientation] [--moisture] [--moisture-weights 40,30,20,10]
 granulaire render output/beach_sand output/crushed_gravel
@@ -205,7 +205,12 @@ def build_parser() -> argparse.ArgumentParser:
     g = sub.add_parser("generate", help="generate a grain library and an OpenUSD scene")
     g.add_argument("--preset", default="beach_sand", choices=sorted(PRESETS))
     g.add_argument(
-        "--shapes", type=_positive_int, default=100, help="number of distinct shapes (default: 100)"
+        "--count",
+        "--shapes",  # its former name, still accepted
+        dest="shapes",
+        type=_positive_int,
+        default=100,
+        help="number of distinct grain shapes, as --count in the other generators (default: 100)",
     )
     g.add_argument("--copies", type=_positive_int, default=5, help="copies of each shape (default: 5)")
     g.add_argument(

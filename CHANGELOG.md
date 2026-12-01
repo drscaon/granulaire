@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `generate --count N`: the number of distinct grain shapes, the same name as in Maillage, Filaire and Quincaillerie (GRA-07). `--shapes`, its former name, still works; `--copies` is unchanged.
+
 ## [0.8.0b1] - 2026-12-01 (beta)
 
 ### Added

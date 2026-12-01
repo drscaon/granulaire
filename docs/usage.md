@@ -8,7 +8,7 @@ Part of the [Granulaire](../README.md) documentation.
 
 | Option (CLI / Python) | Default | Effect |
 |---|---|---|
-| `--shapes N` / `shapes=N` | 100 | number of distinct grain shapes |
+| `--count N` / `shapes=N` | 100 | number of distinct grain shapes, the same name as in the other generators (`--shapes`, its former name, still works) |
 | `--copies K` / `copies=K` | 5 | how many times each shape is placed; the scene has N × K grains |
 | `--no-shuffle` / `shuffle=False` | shuffled | place the copies of each shape side by side, shape after shape, instead of mixing them, e.g. to compare shapes |
 | `--seed S` / `seed=S` | 1 | random seed; the same options and seed give the same scene |
@@ -16,7 +16,7 @@ Part of the [Granulaire](../README.md) documentation.
 | `--usdz` / `primvaria_contract.usdz.package(file)` | off | also write the pile's file as one `.usdz` package: the file as root layer, the textures and files it references inside, its engine layers beside it in the package (`<name>.usdz[<name>_newton.usda]`); the pack's tables do not list packages |
 | `--simready --author NAME --license ID` | off | also export each distinct asset of the pack alone in NVIDIA's SimReady layout (profile Robotics-Prop 5.0.0, the asset check of Isaac Sim) in `<out>/simready/<asset>/`: the asset at the origin, its textures, metadata `<asset>.json` (author, licence, category and Wikidata code, mass, extents), a thumbnail; refused without author and licence, which the export does not invent (one asset per distinct grain shape; copies are the same asset) |
 
-`--shapes` and `--copies` must be at least 1. Turning shuffling off changes
+`--count` and `--copies` must be at least 1. Turning shuffling off changes
 only which shape goes in which slot: shapes, positions and orientations stay
 the same.
 
