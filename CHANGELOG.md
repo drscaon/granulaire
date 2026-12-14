@@ -14,6 +14,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Supported Pythons are the tested ones, 3.11 to 3.14: the release checks run on 3.14 on Linux, Windows and macOS, and the classifiers list 3.11 to 3.14. Python 3.15 waits for `usd-core` wheels.
 - `generate --count N`: the number of distinct grain shapes, the same name as in Maillage, Filaire and Quincaillerie (GRA-07). `--shapes`, its former name, still works; `--copies` is unchanged.
 
 ## [0.8.0b1] - 2026-12-01 (beta)
