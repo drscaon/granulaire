@@ -2,8 +2,8 @@
 
 granulaire list
 granulaire generate --preset beach_sand [--count 100] [--copies 5] [--no-shuffle] [--seed 1]
-                  [--no-size] [--no-shape] [--no-roundness] [--no-mineralogy]
-                  [--no-orientation] [--moisture] [--moisture-weights 40,30,20,10]
+                  [--no-vary size,shape,roundness,mineralogy,orientation | --nominal]
+                  [--moisture] [--moisture-weights 40,30,20,10]
 granulaire render output/beach_sand output/crushed_gravel
 granulaire render-moisture output/beach_pebbles output/crushed_gravel output/beach_sand
 granulaire sim-test output/crushed_gravel [--grains 40]        (MuJoCo, needs [sim])
@@ -82,12 +82,12 @@ def _positive_int(text: str) -> int:
 def _cmd_generate(args) -> int:
     simready.check_arguments(args)
     off = set(VARIATION_HELP) if args.nominal else set(args.no_vary)
-    var = Variations(**{k: getattr(args, k) and k not in off for k in VARIATION_HELP}, moisture=args.moisture)
+    var = Variations(**{k: k not in off for k in VARIATION_HELP}, moisture=args.moisture)
     if args.moisture and not moisture_applies(args.preset):
         print(f"moisture ignored: not applicable to '{PRESETS[args.preset]['label']}'")
     scene = generate_scene(
         args.preset,
-        args.shapes,
+        args.count,
         args.copies,
         args.seed,
         var,
@@ -206,8 +206,6 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--preset", default="beach_sand", choices=sorted(PRESETS))
     g.add_argument(
         "--count",
-        "--shapes",  # its former name, still accepted
-        dest="shapes",
         type=_positive_int,
         default=100,
         help="number of distinct grain shapes, as --count in the other generators (default: 100)",
@@ -221,13 +219,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     g.add_argument("--seed", type=int, default=1)
     g.add_argument("--out", default="output", help="output root folder")
-    for name, text in VARIATION_HELP.items():
-        g.add_argument(
-            f"--{name}",
-            action=argparse.BooleanOptionalAction,
-            default=True,
-            help=f"{text}; deprecated, use --no-vary {name}",
-        )
     g.add_argument(
         "--no-vary",
         metavar="ASPECTS",

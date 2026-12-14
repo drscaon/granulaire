@@ -8,7 +8,7 @@ Part of the [Granulaire](../README.md) documentation.
 
 | Option (CLI / Python) | Default | Effect |
 |---|---|---|
-| `--count N` / `shapes=N` | 100 | number of distinct grain shapes, the same name as in the other generators (`--shapes`, its former name, still works) |
+| `--count N` / `shapes=N` | 100 | number of distinct grain shapes, the same name as in the other generators |
 | `--copies K` / `copies=K` | 5 | how many times each shape is placed; the scene has N × K grains |
 | `--no-shuffle` / `shuffle=False` | shuffled | place the copies of each shape side by side, shape after shape, instead of mixing them, e.g. to compare shapes |
 | `--seed S` / `seed=S` | 1 | random seed; the same options and seed give the same scene |

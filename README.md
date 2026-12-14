@@ -159,8 +159,7 @@ keeps them all nominal, as in the other generators of the suite. In Python:
 | `--moisture` (off by default) | variant set + state drawn per grain | no moisture |
 
 Turning one variation off does not change the other random draws: with the
-same seed you compare the same scene with a single difference. The options
-`--no-size`, `--no-shape`… still work, and are deprecated.
+same seed you compare the same scene with a single difference.
 
 ## Outputs (per preset, under `output/<preset>/`)
 
