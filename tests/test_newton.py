@@ -49,7 +49,7 @@ def test_a_collider_without_a_gap_is_refused(tmp_path):
     ("engines", "newton_", "omni"), [("none", 0, 0), ("newton", 1, 0), ("omniphysics", 0, 1)]
 )
 def test_engines_chooses_the_layers(tmp_path, engines, newton_, omni):
-    args = ["generate", "--preset", "packing_peanuts", "--shapes", "2", "--copies", "1"]
+    args = ["generate", "--preset", "packing_peanuts", "--count", "2", "--copies", "1"]
     assert main([*args, "--out", str(tmp_path), "--engines", engines]) == 0
     assert len(list(tmp_path.rglob("*_newton.usda"))) == newton_
     assert len(list(tmp_path.rglob("*_omniphysics.usd*"))) == omni

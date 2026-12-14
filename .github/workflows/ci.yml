@@ -44,7 +44,7 @@ jobs:
       smoke: |
         granulaire --version
         granulaire list
-        granulaire generate --preset crushed_gravel --shapes 5 --copies 2 --moisture --out ci-output
+        granulaire generate --preset crushed_gravel --count 5 --copies 2 --moisture --out ci-output
         python -m granulaire.validate ci-output
 
   sim:
@@ -62,7 +62,7 @@ jobs:
       - name: Pile test of the presets
         run: |
           for preset in $(python .github/ci_presets.py granulaire.presets); do
-            granulaire generate --preset "$preset" --shapes 20 --copies 2 --moisture --no-deformable --out ci-sim > /dev/null
+            granulaire generate --preset "$preset" --count 20 --copies 2 --moisture --no-deformable --out ci-sim > /dev/null
           done
           granulaire sim-test ci-sim/*
       - uses: actions/upload-artifact@v7
@@ -96,7 +96,7 @@ jobs:
       - name: Pile test of the presets
         run: |
           for preset in $(python .github/ci_presets.py granulaire.presets); do
-            granulaire generate --preset "$preset" --shapes 20 --copies 2 --moisture --no-deformable --out ci-blender > /dev/null
+            granulaire generate --preset "$preset" --count 20 --copies 2 --moisture --no-deformable --out ci-blender > /dev/null
           done
           granulaire blender-test ci-blender/*
       - uses: actions/upload-artifact@v7
@@ -122,7 +122,7 @@ jobs:
         run: |
           # cherry_tomatoes: a deformable preset in every sample, for the OmniPhysics step
           for preset in $(python .github/ci_presets.py granulaire.presets cherry_tomatoes); do
-            granulaire generate --preset "$preset" --shapes 3 --copies 1 --moisture --out ci-usd > /dev/null
+            granulaire generate --preset "$preset" --count 3 --copies 1 --moisture --out ci-usd > /dev/null
           done
       - name: Validate every file (what usdchecker runs)
         run: python -m granulaire.validate ci-usd

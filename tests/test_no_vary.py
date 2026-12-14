@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-BASE = ["generate", "--preset", "beach_sand", "--shapes", "3", "--copies", "1", "--seed", "4"]
+BASE = ["generate", "--preset", "beach_sand", "--count", "3", "--copies", "1", "--seed", "4"]
 
 
 def table(tmp_path, *extra):
@@ -21,9 +21,14 @@ def table(tmp_path, *extra):
         return list(csv.DictReader(f))
 
 
-@pytest.mark.slow
-def test_no_vary_is_the_old_option(tmp_path):
-    assert table(tmp_path, "--no-vary", "shape") == table(tmp_path, "--no-shape")
+@pytest.mark.parametrize("old", [["--no-shape"], ["--shape"], ["--shapes", "3"]])
+def test_the_options_removed_before_1_0_are_refused(tmp_path, old):
+    run = subprocess.run(
+        [sys.executable, "-m", "granulaire", "generate", *old, "--out", str(tmp_path)],
+        capture_output=True,
+        text=True,
+    )
+    assert run.returncode == 2 and "unrecognized arguments" in run.stderr
 
 
 def test_nominal_turns_every_aspect_off(tmp_path):

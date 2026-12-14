@@ -25,11 +25,12 @@ def test_generate_with_toggles(tmp_path, capsys):
             "generate",
             "--preset",
             "rounded_gravel",
-            "--shapes",
+            "--count",
             "4",
             "--copies",
             "1",
-            "--no-size",
+            "--no-vary",
+            "size",
             "--moisture",
             "--moisture-weights",
             "0,0,1,0",
@@ -44,7 +45,7 @@ def test_generate_with_toggles(tmp_path, capsys):
 
 
 def test_generate_no_shuffle(tmp_path):
-    args = ["generate", "--preset", "glass_beads", "--shapes", "3", "--copies", "2", "--no-shuffle"]
+    args = ["generate", "--preset", "glass_beads", "--count", "3", "--copies", "2", "--no-shuffle"]
     assert main([*args, "--out", str(tmp_path)]) == 0
     summary = json.loads((tmp_path / "glass_beads" / "manifest.json").read_text())["summary"]
     assert summary["shuffled"] is False
@@ -53,7 +54,7 @@ def test_generate_no_shuffle(tmp_path):
     assert len(rows) == 7
 
 
-@pytest.mark.parametrize("option", ["--shapes", "--copies"])
+@pytest.mark.parametrize("option", ["--count", "--copies"])
 def test_generate_rejects_non_positive_counts(option, capsys):
     with pytest.raises(SystemExit) as err:
         main(["generate", option, "0"])
@@ -68,7 +69,7 @@ def test_render(tmp_path):
             "generate",
             "--preset",
             "beach_sand",
-            "--shapes",
+            "--count",
             "3",
             "--copies",
             "1",
@@ -88,9 +89,7 @@ def test_render(tmp_path):
     assert gallery.stat().st_size > 0
 
 
-def test_count_is_the_number_of_shapes_and_shapes_still_works():
+def test_count_is_the_number_of_shapes():
     from granulaire.cli import build_parser
 
-    parser = build_parser()
-    assert parser.parse_args(["generate", "--count", "7"]).shapes == 7
-    assert parser.parse_args(["generate", "--shapes", "7"]).shapes == 7
+    assert build_parser().parse_args(["generate", "--count", "7"]).count == 7

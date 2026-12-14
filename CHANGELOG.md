@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- The options deprecated before 1.0: `--shapes` (now only `--count`), and the per-aspect flags `--no-size`, `--no-shape`, `--no-roundness`, `--no-mineralogy`, `--no-orientation` and their `--size`… forms (now only `--no-vary ASPECTS` and `--nominal`).
+
 ## [0.9.0b1] - 2026-12-08 (beta)
 
 ### Changed
