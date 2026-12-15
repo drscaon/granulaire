@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0b1] - 2026-12-15 (beta)
+
 ### Documentation
 
 - Limits: rigid grains not run in Isaac Sim (a gap in the checks), and Newton raising small grains' inertia (a limit of its solver at 1 ms for the regoliths' finest dust).
