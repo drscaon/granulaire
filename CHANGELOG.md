@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documentation
+
+- Physics: Newton is checked in Primvaria's CI, and raises most grains' inertia unless its `ModelBuilder` is told to keep the file's.
+
 ### Removed
 
 - The options deprecated before 1.0: `--shapes` (now only `--count`), and the per-aspect flags `--no-size`, `--no-shape`, `--no-roundness`, `--no-mineralogy`, `--no-orientation` and their `--size`… forms (now only `--no-vary ASPECTS` and `--nominal`).

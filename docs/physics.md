@@ -89,7 +89,8 @@ and damping, see
 | Tool | Friction and restitution from the USD file |
 |---|---|
 | NVIDIA Isaac Sim / Omniverse (PhysX) | **Used**, including the material selected by each grain's moisture variant. PhysX averages the two materials in contact by default (`physxMaterial:frictionCombineMode` to change it). |
-| Other engines importing `UsdPhysics` (e.g. Newton) | Should be read, as it is the standard schema; not tested here. |
+| Newton | **Used**: Primvaria's CI opens every preset in Newton 1.8 on CPU (mass as the pack, at rest after 2 s). Newton raises any inertia under 1e-10 kg m² by 1e-6 kg m², which is most grains': set `inertia_absolute_tolerance` on its `ModelBuilder` to keep the file's, and use a smaller step than 1 ms for the regoliths' finest dust ([Primvaria's Newton notes](https://github.com/drscaon/primvaria/blob/main/docs/trials/newton-cpu.md)). |
+| Other engines importing `UsdPhysics` | Should be read, as it is the standard schema; not tested here. |
 | Blender | **Not used by the importer**: Blender's USD importer does not import physics data. `granulaire blender-test` reads it from the file and sets the rigid bodies up (see [Physics checks](#physics-checks)). |
 | MuJoCo | Not native; `granulaire sim-test` builds the MuJoCo model from the file (see [Physics checks](#physics-checks)). MuJoCo combines friction differently (it takes the larger of the two) and has no restitution coefficient. |
 | Gazebo, PyBullet | Not native; depends on the converter. |
