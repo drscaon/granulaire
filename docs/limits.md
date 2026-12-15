@@ -55,5 +55,16 @@ Part of the [Granulaire](../README.md) documentation.
   simulated as deformables only in Omniverse / Isaac Sim (GPU), through the
   OmniPhysics layer over the file; elsewhere they are rigid bodies. They have not been
   run in Isaac Sim yet.
+- **Rigid grains not run in Isaac Sim.** Every preset is checked in MuJoCo,
+  Blender and Newton (CPU), but none has been loaded in Isaac Sim / PhysX
+  (it needs an NVIDIA RTX GPU): a gap in the checks, not a known limit of the
+  files.
+- **Newton raises small grains' inertia.** Newton's `ModelBuilder` raises any
+  principal inertia under `1e-10` kg m² (its default floor, meant for robot
+  links) by `1e-6` kg m², which is most grains': set its
+  `inertia_absolute_tolerance` lower to keep the file's. The regoliths' finest
+  dust (under about `1e-16` kg m²) then goes non-finite in XPBD at a 1 ms
+  step: a limit of the solver at that step, not of the file
+  ([Primvaria's Newton notes](https://github.com/drscaon/primvaria/blob/main/docs/trials/newton-cpu.md)).
 - **Mesh resolution.** Marching cubes runs on a 48-cell grid along the longest
   axis; the sharpest edges can show slight stair-stepping.
