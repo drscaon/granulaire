@@ -8,6 +8,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Documentation
 
+- Limits: rigid grains not run in Isaac Sim (a gap in the checks), and Newton raising small grains' inertia (a limit of its solver at 1 ms for the regoliths' finest dust).
 - Physics: Newton is checked in Primvaria's CI, and raises most grains' inertia unless its `ModelBuilder` is told to keep the file's.
 
 ### Removed
