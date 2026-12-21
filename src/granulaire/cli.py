@@ -18,6 +18,7 @@ import json
 import shutil
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 from primvaria_contract import simready, usdz
@@ -34,6 +35,29 @@ VARIATION_HELP = {
     "mineralogy": "mineral and tint drawn (off: dominant mineral)",
     "orientation": "random orientation (off: all aligned)",
 }
+GENERATE_EXAMPLES = (
+    ("granulaire generate", "100 beach sand grain shapes, 5 copies of each, mixed"),
+    ("granulaire generate --preset river_pebbles --count 20 --copies 3", "60 pebbles of 20 shapes"),
+    ("granulaire generate --preset crushed_gravel --moisture", "a moisture state drawn per grain"),
+    ("granulaire generate --preset wheat --no-vary size,orientation", "same size, all aligned"),
+    ("granulaire generate --preset coal --nominal --count 1", "the nominal grain alone, 5 copies"),
+)
+
+
+def _generate_epilog() -> str:
+    width = max(len(a) for a in VARIATION_HELP)
+    aspects = "\n".join(
+        textwrap.fill(h, 96, initial_indent=f"  {a:<{width}}  ", subsequent_indent=" " * (width + 4))
+        for a, h in VARIATION_HELP.items()
+    )
+    examples = "\n".join(f"  {c}\n      {h}" for c, h in GENERATE_EXAMPLES)
+    return (
+        "aspects (--no-vary; each has its own random stream, so turning one off leaves the others):\n"
+        f"{aspects}\n\n"
+        "lists: 'granulaire list' (presets by category, with their nominal size)\n\n"
+        f"examples:\n{examples}\n\n"
+        "documentation: https://github.com/drscaon/granulaire/blob/main/docs/usage.md"
+    )
 
 
 # SimReady (PRV-66): what each grain is, for the export's metadata. Wikidata codes checked
@@ -202,41 +226,77 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("list", help="list presets by category").set_defaults(func=_cmd_list)
 
-    g = sub.add_parser("generate", help="generate a grain library and an OpenUSD scene")
-    g.add_argument("--preset", default="beach_sand", choices=sorted(PRESETS))
+    g = sub.add_parser(
+        "generate",
+        help="generate a grain library and an OpenUSD scene",
+        description="Generate grains of one preset, their pack tables and an OpenUSD scene (a pile on the "
+        "ground), in <out>/<preset>.",
+        epilog=_generate_epilog(),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    g.add_argument(
+        "--preset",
+        default="beach_sand",
+        choices=sorted(PRESETS),
+        metavar="PRESET",
+        help="grain type (default: beach_sand); 'granulaire list' shows each preset",
+    )
     g.add_argument(
         "--count",
         type=_positive_int,
         default=100,
+        metavar="N",
         help="number of distinct grain shapes, as --count in the other generators (default: 100)",
     )
-    g.add_argument("--copies", type=_positive_int, default=5, help="copies of each shape (default: 5)")
+    g.add_argument(
+        "--copies",
+        type=_positive_int,
+        default=5,
+        metavar="K",
+        help="copies of each shape: the scene has N x K grains (default: 5)",
+    )
     g.add_argument(
         "--shuffle",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="mix the copies in random order (--no-shuffle: copies of each shape side by side)",
+        help="mix the copies in random order (default); --no-shuffle puts the copies of each shape side "
+        "by side, shapes and positions unchanged",
     )
-    g.add_argument("--seed", type=int, default=1)
-    g.add_argument("--out", default="output", help="output root folder")
+    g.add_argument(
+        "--seed",
+        type=int,
+        default=1,
+        metavar="S",
+        help="random seed: the same options and seed give the same scene (default: 1)",
+    )
+    g.add_argument(
+        "--out",
+        default="output",
+        metavar="DIR",
+        help="output root folder; the pack goes in DIR/<preset> (default: output)",
+    )
     g.add_argument(
         "--no-vary",
         metavar="ASPECTS",
         type=_aspects(tuple(VARIATION_HELP)),
         default=(),
-        help="aspects that stay nominal, comma-separated: " + ",".join(VARIATION_HELP),
+        help="aspects that stay nominal, comma-separated, the others unchanged (list below)",
     )
     g.add_argument("--nominal", action="store_true", help="no aspect varies: the nominal grain")
     g.add_argument(
         "--moisture",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help='"moisture" variant set with a state drawn per grain',
+        help="write the 'moisture' variant set and draw a state per grain (dry, damp, wet, saturated), "
+        "which sets its mass, look and friction; off (default): no variant set, every grain dry. "
+        "Ignored for presets it does not apply to",
     )
     g.add_argument(
         "--moisture-weights",
         default=moisture.DEFAULT_WEIGHTS,
-        help="share of grains per state: dry,damp,wet,saturated",
+        metavar="W",
+        help=f"with --moisture, the share of grains per state, dry,damp,wet,saturated "
+        f"(default: {moisture.DEFAULT_WEIGHTS})",
     )
     g.add_argument(
         "--deformable",

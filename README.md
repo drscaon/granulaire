@@ -54,7 +54,7 @@ Regenerate with `granulaire render-gallery` (see Usage).*
   families (superellipsoids, cylinders).
 - Places each shape several times in shuffled order with random orientations:
   by default 100 shapes × 5 copies = 500 grains per scene (see
-  [Scene size and mixing](https://github.com/drscaon/granulaire/blob/main/docs/usage.md#scene-size-and-mixing)).
+  [Options of `granulaire generate`](https://github.com/drscaon/granulaire/blob/main/docs/usage.md#options-of-granulaire-generate)).
 - **Measures** every generated grain (nominal diameter, Zingg ratios, Wadell
   sphericity, convexity, angularity proxy) instead of trusting the inputs.
 - Exports an OpenUSD scene: prototypes, grains by reference, UsdPreviewSurface
@@ -200,7 +200,7 @@ Conventions and continuous integration: [Development](https://github.com/drscaon
 
 | Page | What it holds |
 |---|---|
-| [Usage in depth](https://github.com/drscaon/granulaire/blob/main/docs/usage.md) | Scene size and mixing, the preset list, moisture states, deformable grains, opening a scene in Blender. |
+| [Usage in depth](https://github.com/drscaon/granulaire/blob/main/docs/usage.md) | Every option of `granulaire generate`, the preset list, moisture states, deformable grains, opening a scene in Blender. |
 | [OpenUSD layout and contract](https://github.com/drscaon/granulaire/blob/main/docs/openusd.md) | The ground and physics scene, OpenUSD compliance, and what the Primvaria contract writes on every grain. |
 | [What each grain draws](https://github.com/drscaon/granulaire/blob/main/docs/variation.md) | How every drawn value follows its preset, which values each kind of grain records, and every preset's numbers, checked by a test against what the generator draws. |
 | [Sources of the physical values](https://github.com/drscaon/granulaire/blob/main/docs/sources.md) | Where every size, sorting, density, friction and moisture value comes from (sedimentology's classes, standards, handbooks, papers, or an estimate and what it rests on), checked by a test. Standards are used for their numbers only: [How the suite uses standards](https://github.com/drscaon/primvaria/blob/main/docs/standards.md). |

@@ -1,17 +1,27 @@
 # Usage in depth
 
-Scene size and mixing, the preset list, moisture states, deformable grains, opening a scene in Blender.
+Every option of `granulaire generate`, the preset list, moisture states, deformable grains, opening a scene in Blender.
 
 Part of the [Granulaire](../README.md) documentation.
 
-## Scene size and mixing
+## Options of `granulaire generate`
+
+The same options, with the aspects and examples, are in `granulaire generate --help`;
+`granulaire list` shows the presets.
 
 | Option (CLI / Python) | Default | Effect |
 |---|---|---|
+| `--preset` / first argument | `beach_sand` | grain type ([Presets](#presets)) |
 | `--count N` / `shapes=N` | 100 | number of distinct grain shapes, the same name as in the other generators |
 | `--copies K` / `copies=K` | 5 | how many times each shape is placed; the scene has N × K grains |
-| `--no-shuffle` / `shuffle=False` | shuffled | place the copies of each shape side by side, shape after shape, instead of mixing them, e.g. to compare shapes |
+| `--shuffle` / `--no-shuffle` / `shuffle=False` | shuffled | place the copies of each shape side by side, shape after shape, instead of mixing them, e.g. to compare shapes |
 | `--seed S` / `seed=S` | 1 | random seed; the same options and seed give the same scene |
+| `--out DIR` | `output` | output root folder: the pack is written in `DIR/<preset>` |
+| `--no-vary ASPECTS` / `variations=Variations(...)` | | aspects that stay nominal, comma-separated, the others unchanged: `size`, `shape`, `roundness`, `mineralogy`, `orientation` ([Variation](variation.md)) |
+| `--nominal` | | no aspect varies: the nominal grain |
+| `--moisture` / `--no-moisture` | off | write the `moisture` variant set and draw a state per grain ([Moisture](#moisture-openusd-variant-set)); off: every grain dry |
+| `--moisture-weights W` / `moisture_weights=W` | `40,30,20,10` | with `--moisture`, the share of grains per state: dry, damp, wet, saturated |
+| `--deformable` / `--no-deformable` | on | deformable presets: also write the OmniPhysics layer that makes them deformable ([Deformable grains](#deformable-grains-packing-peanuts-cherry-tomatoes)) |
 | `--engines LIST` / `write_outputs(…, engines=…)` | `physx,omniphysics,newton` | engine layers written beside the file, comma-separated, or `none`; Granulaire writes the Newton one, and the OmniPhysics one for deformable presets, see [Newton layer](openusd.md#newton-layer) |
 | `--usdz` / `primvaria_contract.usdz.package(file)` | off | also write the pile's file as one `.usdz` package: the file as root layer, the textures and files it references inside, its engine layers beside it in the package (`<name>.usdz[<name>_newton.usda]`); the pack's tables do not list packages |
 | `--simready --author NAME --license ID` | off | also export each distinct asset of the pack alone in NVIDIA's SimReady layout (profile Robotics-Prop 5.0.0, the asset check of Isaac Sim) in `<out>/simready/<asset>/`: the asset at the origin, its textures, metadata `<asset>.json` (author, licence, category and Wikidata code, mass, extents), a thumbnail; refused without author and licence, which the export does not invent (one asset per distinct grain shape; copies are the same asset) |
