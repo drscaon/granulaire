@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0b2] - 2026-12-22 (beta)
+
 ### Documentation
 
 - `granulaire generate --help` explains every option (units, defaults, accepted values), each `--no-vary` aspect, and ends with examples and the link to the documentation. docs/usage.md's table now lists every option (it lacked `--preset`, `--out`, `--no-vary`, `--nominal`, the moisture options and `--deformable`); a test keeps the page and the command line in step and checks that the examples parse.
