@@ -12,7 +12,7 @@ different generators can share one scene and every engine gets the same floor:
 | Prim | What it is |
 |---|---|
 | `/World/PhysicsScene` | gravity 9.81 m/s² along −Z |
-| `/World/Ground` | a static box (`UsdGeom.Cube`, `CollisionAPI`), its top face at z = 0, 2 cm thick, covering the content with 0.5 m to spare on each side (1 m × 1 m at least), grey and rendered, no PhysX attributes (engines derive their contact offsets) |
+| `/World/Ground` | a static box (`UsdGeom.Cube`, `CollisionAPI`), its top face at z = 0, covering the content with 0.5 m to spare on each side (1 m × 1 m at least), grey and rendered, no PhysX attributes (engines derive their contact offsets) |
 | `/World/GroundMaterial` | its physics material: static friction 0.6, dynamic friction 0.5, restitution 0.1, a wooden or concrete floor |
 
 The code is in the package primvaria-contract (`primvaria_contract.ground`, given
@@ -21,22 +21,45 @@ depend; a test checks every generated file against it. The MuJoCo
 checks and the Blender rigid-body checks take the ground's friction from the
 file (Blender's cloth, in Maillage, has its own collision settings).
 
-## Newton layer
+## Engine layers
 
-The file holds plain OpenUSD and `UsdPhysics`. What Newton needs and cannot
-guess from it is a layer beside it, `granulaire_<preset>_newton.usda`, whose
-only sublayer is the file: on each prototype's collider, and so on every
-grain, `newton:contactGap`, the distance from which contacts are generated.
-It is a quarter of the prototype's smallest extent, at most 0.5 mm (sand:
-about 0.05 mm). Newton's own default, 0.1 m, is meant for robots: with grains
-it floods the contact buffer. Packing peanuts and cherry tomatoes stay rigid
-in this layer; their deformable form is the OmniPhysics layer's.
+The file holds plain OpenUSD and `UsdPhysics`. What an engine needs and cannot
+guess from it is a layer beside it, whose only sublayer is the file: open the
+layer instead of the file in that engine. `generate --engines` chooses the
+layers (`physx`, `newton`, `omniphysics`, several, or `none`; all by default).
+Packing peanuts and cherry tomatoes stay rigid in the first two; their
+deformable form is the [OmniPhysics layer](usage.md#deformable-grains-packing-peanuts-cherry-tomatoes)'s.
+
+### PhysX layer
+
+`granulaire_<preset>_physx.usda`, for Isaac Sim and Isaac Lab's PhysX backend:
+on each prototype's collider, and so on every grain, the same convex hull with
+its points in millimetres, under a scale of 0.001. In metres, PhysX drops the
+points that stand out of a hull by less than 0.7 mm, and NVIDIA's importer
+replaces a hull smaller than half a millimetre by a cube of 1 mm: most grains
+of the regoliths and of dune sand, half of beach sand's.
+
+`python -m granulaire.physx <folder>` checks the layer. It was run in the
+open-source PhysX SDK, on CPU, for every preset
+([trial](https://github.com/drscaon/primvaria/blob/main/docs/trials/physx-sdk-cpu.md)); not in Isaac Sim itself. Use 120 steps per second or more: at 60
+a grain that falls 0.5 m can pass through the ground.
+
+### Newton layer
+
+`granulaire_<preset>_newton.usda`: on each prototype's collider, and so on
+every grain,
+
+- `newton:contactGap`, the distance from which contacts are generated: a
+  quarter of the prototype's smallest extent, at most 0.5 mm (sand: about
+  0.05 mm). Newton's own default, 0.1 m, is meant for robots: with grains it
+  floods the contact buffer;
+- `mjc:solref` and `mjc:solimp`, how hard a contact is to Newton's MuJoCo
+  solver, the default of Isaac Lab: with MuJoCo's own values a grain at rest
+  sinks 0.3 mm into the ground, with these 0.1 mm at 1/240 s.
 
 `python -m granulaire.newton <folder>` checks the layer. Primvaria's CI opens
 it in Newton 1.8 on CPU, with its XPBD solver, for every preset: every grain
-at rest on the ground, the mass as in the pack. `generate --engines` chooses
-the layers (`newton`, `omniphysics`, both, or `none`; the default also names
-`physx`, a layer Granulaire has nothing for).
+at rest on the ground, the mass as in the pack.
 
 ## OpenUSD compliance
 

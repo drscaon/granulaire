@@ -6,7 +6,11 @@ main file and which adds, as `over`s on each prototype's collider (and so on eve
 
 * `newton:contactGap`, the distance from which contacts are generated: a quarter of the
   prototype's smallest extent, at most GAP_MAX. Newton's own default, 0.1 m, is meant for robots:
-  with grains it floods the contact buffer, and with sand it is a thousand grains wide.
+  with grains it floods the contact buffer, and with sand it is a thousand grains wide;
+* `mjc:solref` and `mjc:solimp`, how hard a contact is to Newton's MuJoCo solver, the default of Isaac
+  Lab: a time constant of 2 ms, which the solver raises to two of its steps, as in the pile test
+  (sim/mujoco_test.py). With MuJoCo's own 20 ms a grain at rest sinks 0.3 mm into the ground at any step,
+  a sixth of a grain of rice; with these, 0.1 mm at 1/240 s.
 
 Open the layer instead of the file to get both. Engines other than Newton ignore it. Packing
 peanuts and cherry tomatoes stay rigid here: their deformable form is the OmniPhysics layer's.
@@ -23,13 +27,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from pxr import Sdf, Usd, UsdGeom, UsdPhysics
+from pxr import Sdf, Usd, UsdGeom, UsdPhysics, Vt
 
 SUFFIX = "_newton"
 GROUND = "/World/Ground"  # the shared ground carries no engine data (ground.py)
 GAP = "newton:contactGap"
 GAP_MAX = 0.0005  # m
 GAP_SHARE = 0.25  # of the prototype's smallest extent
+CONTACT = {"mjc:solref": (0.002, 1.0), "mjc:solimp": (0.95, 0.99, 0.0002, 0.5, 2.0)}
 _F = Sdf.ValueTypeNames
 
 
@@ -68,6 +73,9 @@ def write_overlay(usd) -> Path:
         if any(spec.path.ContainsPrimVariantSelection() for spec in prim.GetPrimStack()):
             continue  # a collider brought by a variant: none in Granulaire's files
         prim.CreateAttribute(GAP, _F.Float).Set(contact_gap(prim))
+        for name, value in CONTACT.items():
+            attribute = prim.CreateAttribute(name, _F.DoubleArray, False, Sdf.VariabilityUniform)
+            attribute.Set(Vt.DoubleArray(value))
     layer.Save()
     return out
 
@@ -88,7 +96,7 @@ def check(path) -> list[str]:
     problems = []
     base = Usd.Stage.Open(str(main))
     everything = Usd.PrimRange.AllPrims(base.GetPseudoRoot())
-    if any(a.GetName().startswith("newton:") for p in everything for a in p.GetAttributes()):
+    if any(a.GetName().startswith(("newton:", "mjc:")) for p in everything for a in p.GetAttributes()):
         problems.append(f"{main.name} holds Newton data itself")
     stage = Usd.Stage.Open(str(path))
     base_paths = {p.GetPath() for p in Usd.PrimRange.AllPrims(base.GetPseudoRoot())}
@@ -103,6 +111,10 @@ def check(path) -> list[str]:
             problems.append(f"{prim.GetPath()}: a collider without {GAP}")
         elif not 0 < gap <= GAP_MAX * (1 + 1e-6):  # a float attribute
             problems.append(f"{prim.GetPath()}: {GAP} {gap} m out of (0, {GAP_MAX}]")
+        for name, value in CONTACT.items():
+            given = prim.GetAttribute(name).Get() if prim.HasAttribute(name) else None
+            if (tuple(given) if given else None) != value:
+                problems.append(f"{prim.GetPath()}: {name} is not {value}")
     return problems
 
 

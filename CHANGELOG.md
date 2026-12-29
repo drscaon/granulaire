@@ -8,11 +8,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] - 2027-01-02
 
-First stable version. From here on, the same version, preset, seed and options give the same drawn and measured values, and a release that changes them for an existing preset and seed raises the major version ([what 1.0 promises](https://github.com/drscaon/primvaria/blob/main/docs/stability.md)). Apart from the contract version they state and the grains under *Changed values*, the files are those of 0.10.0b2.
+First stable version. From here on, the same version, preset, seed and options give the same drawn and measured values, and a release that changes them for an existing preset and seed raises the major version ([what 1.0 promises](https://github.com/drscaon/primvaria/blob/main/docs/stability.md)). Apart from the contract version they state, the grains under *Changed values* and the engine layers, the files are those of 0.10.0b2.
+
+### Added
+
+- A PhysX layer, `granulaire_<preset>_physx.usda` (Isaac Sim, Isaac Lab's PhysX backend): the grains' hulls in millimetres under a scale of 0.001, the same shapes in the world. In metres PhysX drops up to 0.7 mm of a hull, and NVIDIA's importer turns a grain smaller than half a millimetre into a cube of 1 mm (24 of 24 shapes of dune sand, 20 of lunar regolith, 12 of beach sand). `--engines physx`, which wrote nothing, now writes it, and it is in the default. `python -m granulaire.physx` checks it. Run in the open-source PhysX SDK on CPU: 200 grains of each of the 25 presets stay on the ground and come to rest at 1/240 s.
 
 ### Changed
 
 - Files state `primvaria:contract = "1"`: the [contract](https://github.com/drscaon/primvaria/blob/main/docs/contract.md) is no longer a candidate, and its rules are the same. Requires primvaria-contract 1.x.
+- The ground is 25 cm thick instead of 2 cm, its top still at z = 0 (primvaria-contract 1.0.0): grains that fell 0.6 to 0.9 m passed through 2 cm in one step of 1/120 s, in engines without continuous collision.
 
 ### Changed values
 
@@ -22,10 +27,12 @@ First stable version. From here on, the same version, preset, seed and options g
 
 - The same seed gives the same grain on every processor. Processors round the last bit of a sine or a power differently, and that bit could add a step to the grid on which a flat or long grain is meshed, which moved its whole mesh by half a step: about 3 % of the grains could come out otherwise on another machine, or with another version of NumPy. The same bit chose the axes along which a glass bead, an exact sphere, is measured, and the points of its collider. With the oldest and the newest packages Granulaire accepts, 1,625 grains of the 25 presets now have the same values to the last digit of the tables. A new test makes every preset a second time with another rounding.
 - One rock in 160 of `marble_chips`, `railway_ballast`, `iron_ore` and `coal` had a hole in its surface, where a lump reached the edge of that grid. The grid now grows until the surface is closed.
+- Newton layer: contacts are as hard as in the MuJoCo pile test (`mjc:solref`, `mjc:solimp`, read by Newton's MuJoCo solver, the default of Isaac Lab). With MuJoCo's own values a grain at rest sank 0.3 mm into the ground at any step; now 0.1 mm at 1/240 s.
 
 ### Documentation
 
 - README: what a version promises, and how to keep an evaluation comparable.
+- The README names Isaac Lab and PhysX among the engines the files are run in, and links to how to use them in Isaac Lab.
 
 ## [0.10.0b2] - 2026-12-22 (beta)
 
