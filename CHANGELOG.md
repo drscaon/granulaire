@@ -16,6 +16,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Documentation
 
+- docs/limits.md: the dust of the two regoliths ends a little under the surface in PhysX.
 - The README names Isaac Lab and PhysX among the engines the files are run in, and links to how to use them in Isaac Lab.
 
 ## [0.10.0b2] - 2026-12-22 (beta)

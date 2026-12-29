@@ -59,9 +59,15 @@ Part of the [Granulaire](../README.md) documentation.
   checked in MuJoCo, Blender and Newton, and was poured in the open-source
   PhysX SDK on CPU ([trial](https://github.com/drscaon/primvaria/blob/main/docs/trials/physx-sdk-cpu.md)), the engine under Isaac Sim. Isaac Sim itself
   needs an NVIDIA RTX GPU and has not been run: a gap in the checks, not a
-  known limit of the files. At 60 steps per second, its default, some grains
-  of the coarse presets (coal, iron ore, rubber mulch) pass through the ground
-  when they fall: use 120 or more.
+  known limit of the files. Use 120 steps per second or more: at 60, its
+  default, some coarse grains (coal, iron ore, rubber mulch) fell through the
+  2 cm ground of files written with primvaria-contract 0.7 or earlier, and
+  tremble on the thicker one of later files.
+- **Dust under larger grains sinks a little.** Lunar and Martian regolith mix
+  dust of 0.02 to 0.25 mm with grains of up to 3 mm, up to a million times
+  heavier. At 120 steps per second in PhysX, one speck in 30 ends under the
+  surface of the ground, by 0.6 mm at most in 1,900. In Isaac Lab, with Newton,
+  the grains of these two presets and of dune sand rest up to 0.05 mm under it.
 - **Newton raises small grains' inertia.** Newton's `ModelBuilder` raises any
   principal inertia under `1e-10` kg m² (its default floor, meant for robot
   links) by `1e-6` kg m², which is most grains': set its
