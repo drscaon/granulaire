@@ -64,7 +64,7 @@ python -m granulaire.conformance output/beach_sand
 Granulaire is part of [Primvaria](https://primvaria.com) and follows its
 [mission](https://github.com/drscaon/primvaria/blob/main/MISSION.md) and its
 [OpenUSD contract](https://github.com/drscaon/primvaria/blob/main/docs/contract.md),
-version 0, which the four generators share. Every grain is an asset any tool
+version 1, which the four generators share. Every grain is an asset any tool
 can find without knowing Granulaire: a model of kind `component` (under
 `/World`, an `assembly`) with `assetInfo` (name, identifier, version) and the
 attributes `primvaria:contract`, `primvaria:generator`, `primvaria:version`,

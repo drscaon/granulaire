@@ -62,5 +62,35 @@
     "7"
    ]
   }
- ]
+ ],
+ "every": {
+  "args": ["generate", "--preset", "{name}", "--count", "2", "--copies", "1", "--seed", "7"],
+  "names": [
+   "beach_pebbles",
+   "beach_sand",
+   "beans",
+   "cherry_tomatoes",
+   "coal",
+   "crushed_gravel",
+   "dune_sand",
+   "glass_beads",
+   "iron_ore",
+   "lunar_regolith",
+   "maize",
+   "marble_chips",
+   "martian_regolith",
+   "packing_peanuts",
+   "plastic_pellets",
+   "pozzolana",
+   "railway_ballast",
+   "rice",
+   "river_pebbles",
+   "rounded_gravel",
+   "rubber_mulch",
+   "soybean",
+   "volcanic_sand",
+   "wheat",
+   "wood_pellets"
+  ]
+ }
 }
