@@ -55,10 +55,13 @@ Part of the [Granulaire](../README.md) documentation.
   simulated as deformables only in Omniverse / Isaac Sim (GPU), through the
   OmniPhysics layer over the file; elsewhere they are rigid bodies. They have not been
   run in Isaac Sim yet.
-- **Rigid grains not run in Isaac Sim.** Every preset is checked in MuJoCo,
-  Blender and Newton (CPU), but none has been loaded in Isaac Sim / PhysX
-  (it needs an NVIDIA RTX GPU): a gap in the checks, not a known limit of the
-  files.
+- **Rigid grains run in PhysX, not in Isaac Sim itself.** Every preset is
+  checked in MuJoCo, Blender and Newton, and was poured in the open-source
+  PhysX SDK on CPU ([trial](https://github.com/drscaon/primvaria/blob/main/docs/trials/physx-sdk-cpu.md)), the engine under Isaac Sim. Isaac Sim itself
+  needs an NVIDIA RTX GPU and has not been run: a gap in the checks, not a
+  known limit of the files. At 60 steps per second, its default, some grains
+  of the coarse presets (coal, iron ore, rubber mulch) pass through the ground
+  when they fall: use 120 or more.
 - **Newton raises small grains' inertia.** Newton's `ModelBuilder` raises any
   principal inertia under `1e-10` kg m² (its default floor, meant for robot
   links) by `1e-6` kg m², which is most grains': set its
