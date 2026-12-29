@@ -14,6 +14,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Newton layer: contacts are as hard as in the MuJoCo pile test (`mjc:solref`, `mjc:solimp`, read by Newton's MuJoCo solver, the default of Isaac Lab). With MuJoCo's own values a grain at rest sank 0.3 mm into the ground at any step; now 0.1 mm at 1/240 s.
 
+### Documentation
+
+- The README names Isaac Lab and PhysX among the engines the files are run in, and links to how to use them in Isaac Lab.
+
 ## [0.10.0b2] - 2026-12-22 (beta)
 
 ### Documentation

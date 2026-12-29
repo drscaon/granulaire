@@ -80,7 +80,7 @@ stands, as on the [Primvaria engine matrix](https://primvaria.com/#engines):
 | OpenUSD validators (`usdchecker`) | **tested**: every preset, every moisture state, in CI |
 | Blender | **tested**: pile test of every preset, through Blender's USD importer (`granulaire blender-test`) |
 | MuJoCo | **tested**: pile test of every preset, model built from the file (`granulaire sim-test`) |
-| Newton | **tested**: every preset, in Primvaria's CI (CPU), through the file's Newton layer |
+| Isaac Lab, with Newton | **tested** on CPU, without Isaac Sim: a different grain in each environment, every preset ([how to](https://primvaria.com/isaaclab/)). The three finest (lunar and Martian regolith, dune sand) rest up to 0.05 mm under the surface |
 | PhysX (Isaac Sim, Isaac Lab) | **tested** in the open-source PhysX SDK, on CPU: every preset poured, through the file's PhysX layer ([trial](https://github.com/drscaon/primvaria/blob/main/docs/trials/physx-sdk-cpu.md)). Not run in Isaac Sim itself, which needs an NVIDIA RTX GPU |
 | NVIDIA OmniPhysics deformables | packing peanuts and cherry tomatoes exported as a layer over the file, structure checked, not simulated yet |
 
