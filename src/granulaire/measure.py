@@ -18,7 +18,11 @@ def measure(verts, faces):
     # dimensions L >= I >= S: bounding box along the principal axes of the
     # surface (a caliper-like measure; much faster than a minimum-volume box)
     pts = mesh.vertices - mesh.vertices.mean(axis=0)
-    axes = np.linalg.svd(pts, full_matrices=False)[2]
+    _, spread, axes = np.linalg.svd(pts, full_matrices=False)
+    if spread[0] - spread[2] < 1e-9 * spread[0]:
+        # an exact sphere: any axes are principal, and the last bit of its points would choose
+        # them. Along its own x, y and z it measures its diameter three times.
+        axes = np.eye(3)
     extents = np.sort(np.ptp(pts @ axes.T, axis=0))[::-1]
     L, I, S = extents  # noqa: E741 - standard sedimentology notation
 

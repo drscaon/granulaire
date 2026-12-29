@@ -86,6 +86,12 @@ HULL_POINTS = 64  # PhysX's default hull vertex limit (physxConvexHullCollision:
 _SEED_DIRS = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1], [1, 1, -1], [1, -1, 1], [-1, 1, 1]], float)
 
 
+def _first_max(values: np.ndarray, tolerance: float) -> int:
+    """Index of the largest value, the first of them when several are as large but for rounding (a
+    symmetric grain has many): every processor then picks the same."""
+    return int(np.flatnonzero(values >= values.max() - tolerance)[0])
+
+
 def collision_hull(verts: np.ndarray, max_points: int = HULL_POINTS) -> tuple[np.ndarray, np.ndarray]:
     """The grain's convex hull with at most ``max_points`` vertices, so that every engine collides
     with the same shape (PhysX would otherwise rebuild a hull of 64 vertices on its own, MuJoCo and
@@ -100,13 +106,14 @@ def collision_hull(verts: np.ndarray, max_points: int = HULL_POINTS) -> tuple[np
         chosen = list(range(len(cand)))
     else:
         c = cand - cand.mean(axis=0)
-        chosen = sorted({int(i) for d in _SEED_DIRS for i in ((c @ d).argmax(), (c @ d).argmin())})
+        tie = 1e-9 * float(np.ptp(c))
+        chosen = sorted({_first_max(c @ (s * d), tie) for d in _SEED_DIRS for s in (1, -1)})
         while len(chosen) < max_points:
             eq = ConvexHull(cand[chosen]).equations
             dist = (cand @ eq[:, :3].T + eq[:, 3]).max(axis=1)  # how far outside the current hull
             dist[chosen] = -np.inf
-            k = int(dist.argmax())
-            if dist[k] <= 0:
+            k = _first_max(dist, tie)
+            if dist[k] <= tie:
                 break
             chosen.append(k)
     sub = cand[chosen]

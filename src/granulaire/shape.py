@@ -159,6 +159,14 @@ def _body(rng, params):
     raise ValueError(f"unknown grain kind '{kind}'")
 
 
+def _steps(extent, step):
+    """How many steps of the grid cover the body along each axis. One axis is a whole number of
+    steps long by construction (the longest or the thinnest gives the step): the last bit of its
+    length, which differs from one processor to another, must not add a step to it. It did for one
+    flat grain in eleven, and moved its whole mesh by half a step."""
+    return np.ceil(2 * extent / step - 1e-6).astype(int)
+
+
 def make_grain(rng, params):
     """Return (vertices, faces) for one grain drawn according to `params`.
 
@@ -264,11 +272,18 @@ def make_grain(rng, params):
         extent[1] += bend * y_extent
     res = params.get("resolution", 48)
     step = min(2 * extent.max() / res, 2 * extent.min() / 14)
-    n_cells = np.ceil(2 * extent / step).astype(int) + 3
-    origin = -(n_cells - 1) * step / 2
-    axes = [origin[k] + step * np.arange(n_cells[k]) for k in range(3)]
-    grid = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
-    volume = field(grid).reshape(n_cells)
+    n_cells = _steps(extent, step) + 3
+    while True:
+        origin = -(n_cells - 1) * step / 2
+        axes = [origin[k] + step * np.arange(n_cells[k]) for k in range(3)]
+        grid = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
+        volume = field(grid).reshape(n_cells)
+        reached = np.array([volume.take([0, -1], axis=k).min() <= 0 for k in range(3)])
+        if not reached.any():
+            break
+        # a lump at a corner reaches the edge of the grid, which would leave a hole in the surface:
+        # one more cell at both ends, the other nodes where they were
+        n_cells = n_cells + 2 * reached
 
     verts, faces, _, _ = marching_cubes(volume, level=0.0, spacing=(step, step, step))
     verts += origin
@@ -305,7 +320,7 @@ _KUHN = np.array(_KUHN)
 def _voxel_tets(field, extent, resolution):
     """Tetrahedral mesh of the volume: inside voxels split into 6 tets each."""
     step = 2 * extent.max() / resolution
-    n = np.ceil(2 * extent / step).astype(int) + 2
+    n = _steps(extent, step) + 2
     origin = -n * step / 2
     centres = np.stack(
         np.meshgrid(*[origin[k] + step * (np.arange(n[k]) + 0.5) for k in range(3)], indexing="ij"),
