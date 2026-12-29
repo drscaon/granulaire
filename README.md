@@ -80,7 +80,8 @@ stands, as on the [Primvaria engine matrix](https://primvaria.com/#engines):
 | OpenUSD validators (`usdchecker`) | **tested**: every preset, every moisture state, in CI |
 | Blender | **tested**: pile test of every preset, through Blender's USD importer (`granulaire blender-test`) |
 | MuJoCo | **tested**: pile test of every preset, model built from the file (`granulaire sim-test`) |
-| NVIDIA Isaac Sim (PhysX) | not tested yet (needs an NVIDIA RTX GPU); standard `UsdPhysics` rigid bodies |
+| Newton | **tested**: every preset, in Primvaria's CI (CPU), through the file's Newton layer |
+| PhysX (Isaac Sim, Isaac Lab) | **tested** in the open-source PhysX SDK, on CPU: every preset poured, through the file's PhysX layer ([trial](https://github.com/drscaon/primvaria/blob/main/docs/trials/physx-sdk-cpu.md)). Not run in Isaac Sim itself, which needs an NVIDIA RTX GPU |
 | NVIDIA OmniPhysics deformables | packing peanuts and cherry tomatoes exported as a layer over the file, structure checked, not simulated yet |
 
 ## Installation
@@ -166,7 +167,8 @@ same seed you compare the same scene with a single difference.
 | File | Content |
 |---|---|
 | `granulaire_<preset>.usdc` | OpenUSD scene (Blender: File > Import > USD) |
-| `granulaire_<preset>_newton.usda` | the same scene with what Newton needs (contact gaps sized to the grains), a layer over the file, see [Newton layer](https://github.com/drscaon/granulaire/blob/main/docs/openusd.md#newton-layer) |
+| `granulaire_<preset>_physx.usda` | the same scene for PhysX (Isaac Sim, Isaac Lab): hulls it does not deform. A layer over the file, to open instead of it, see [Engine layers](https://github.com/drscaon/granulaire/blob/main/docs/openusd.md#engine-layers) |
+| `granulaire_<preset>_newton.usda` | the same scene for Newton: contacts sized to the grains, and as hard as in the MuJoCo test. Also a layer over the file |
 | `granulaire_<preset>_omniphysics.usdc` | deformable presets only: the same scene with deformable bodies for NVIDIA OmniPhysics (Omniverse, Isaac Sim 5+), a layer over the file, to open instead of it |
 | `prototype_metrics.csv` | one row per shape: measured descriptors, mass (per moisture state), parameters |
 | `instances.csv` | one row per grain, read back from the file: its identity, its classes (the [semantic labels](https://github.com/drscaon/granulaire/blob/main/docs/openusd.md) renderers turn into segmentation masks), **every drawn value** (`variation:<name>`) and **every measured value** (`measured:<name>`), then its prototype and position: the ground truth |
