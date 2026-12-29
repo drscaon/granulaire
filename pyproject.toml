@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "granulaire"
 version = "0.10.0b2"
-description = "Realistic granular assets generator for Physical AI: procedural grains with measured shape, mass and moisture, exported to OpenUSD for robot simulation and synthetic perception data."
+description = "Realistic granular assets generator for Physical AI: procedural grains with measured shape, mass and moisture, exported to OpenUSD and checked in MuJoCo, Isaac Lab, PhysX and Blender."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
