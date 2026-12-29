@@ -18,7 +18,7 @@ Scene layout (units: metres, kilograms, Z up):
   /Grains
     /g_0000 ...                internal reference to a prototype, with its own
                                position, orientation and moisture state
-  /Ground                      the shared ground: a 2 cm box, its top at z = 0 (ground.py)
+  /Ground                      the shared ground: a box, its top at z = 0 (ground.py)
   /GroundMaterial              its physics material
 
 Composition rule relied on: a local opinion is stronger than a variant. When

@@ -195,7 +195,7 @@ def to_hull(o, points):
 
 
 def to_slab(o):
-    """Thicken the ground below its top face to half its width: the file's 2 cm box is thin
+    """Thicken the ground below its top face to half its width: the file's box is thin
     once the scene runs in scaled units, and small fast grains could pass through it in
     Bullet. The top face stays where the file puts it."""
     v = o.data.vertices
