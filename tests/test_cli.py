@@ -93,3 +93,16 @@ def test_count_is_the_number_of_shapes():
     from granulaire.cli import build_parser
 
     assert build_parser().parse_args(["generate", "--count", "7"]).count == 7
+
+
+@pytest.mark.parametrize(
+    "command", ["render", "render-moisture", "render-gallery", "sim-test", "blender-test"]
+)
+def test_a_folder_that_does_not_exist_is_named(tmp_path, capsys, command):
+    missing = tmp_path / "output" / "nothing"
+    with pytest.raises(SystemExit) as stop:
+        main([command, str(missing)])
+    assert stop.value.code == 2
+    message = capsys.readouterr().err
+    assert f"{missing} does not exist" in message and "granulaire generate" in message
+    assert not missing.exists()
