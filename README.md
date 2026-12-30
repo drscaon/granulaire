@@ -116,9 +116,9 @@ granulaire generate --preset beach_sand          # 100 shapes × 5 copies, shuff
 granulaire generate --preset beach_sand --count 20 --copies 10 --no-shuffle --seed 3
 granulaire generate --preset beach_pebbles --moisture --moisture-weights 0,20,50,30
 granulaire generate --preset rounded_gravel --no-vary size,orientation
-granulaire render output/beach_sand output/crushed_gravel
-granulaire render-moisture output/beach_pebbles output/crushed_gravel output/beach_sand
-granulaire render-gallery output/beach_sand output/crushed_gravel --grains 5
+granulaire render output/beach_sand output/rounded_gravel      # shapes, mix, sizes
+granulaire render-moisture output/beach_pebbles                # one grain, dry to saturated
+granulaire render-gallery output/beach_sand output/rounded_gravel --grains 5
 ```
 
 The README gallery comes from generating every preset with `--moisture`, then
