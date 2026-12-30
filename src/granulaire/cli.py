@@ -96,6 +96,13 @@ def _aspects(names):
     return parse
 
 
+def _generated(text: str) -> str:
+    """The type of a generated folder or file named on the command line: it must exist."""
+    if not Path(text).exists():
+        raise argparse.ArgumentTypeError(f"{text} does not exist: 'granulaire generate' writes it")
+    return text
+
+
 def _positive_int(text: str) -> int:
     value = int(text)
     if value < 1:
@@ -321,27 +328,27 @@ def build_parser() -> argparse.ArgumentParser:
     g.set_defaults(func=_cmd_generate)
 
     r = sub.add_parser("render", help="shape sheet, mixed preview and metrics chart (needs [render])")
-    r.add_argument("folders", nargs="+", help="output folders written by 'generate'")
+    r.add_argument("folders", nargs="+", type=_generated, help="output folders written by 'generate'")
     r.set_defaults(func=_cmd_render)
 
     rm = sub.add_parser("render-moisture", help="one grain per preset in the four moisture states")
-    rm.add_argument("folders", nargs="+", help="output folders generated with --moisture")
+    rm.add_argument("folders", nargs="+", type=_generated, help="output folders generated with --moisture")
     rm.set_defaults(func=_cmd_render_moisture)
 
     rg = sub.add_parser("render-gallery", help="several grains per preset in every moisture state")
-    rg.add_argument("folders", nargs="+", help="output folders written by 'generate'")
+    rg.add_argument("folders", nargs="+", type=_generated, help="output folders written by 'generate'")
     rg.add_argument("--grains", type=int, default=5, help="grains shown per preset and state")
     rg.add_argument("--output", help="image path (default: <root>/moisture_gallery.png)")
     rg.set_defaults(func=_cmd_render_gallery)
 
     s = sub.add_parser("sim-test", help="pile test in MuJoCo, read back from the OpenUSD file (needs [sim])")
-    s.add_argument("folders", nargs="+", help="output folders written by 'generate'")
+    s.add_argument("folders", nargs="+", type=_generated, help="output folders written by 'generate'")
     s.add_argument("--grains", type=_positive_int, default=None, help="test only the first N grains")
     s.add_argument("--out", default=None, help="report folder (default: <folder>/sim_test)")
     s.set_defaults(func=_cmd_sim_test)
 
     b = sub.add_parser("blender-test", help="pile test in Blender, through Blender's USD importer")
-    b.add_argument("folders", nargs="+", help="output folders written by 'generate'")
+    b.add_argument("folders", nargs="+", type=_generated, help="output folders written by 'generate'")
     b.add_argument("--grains", type=_positive_int, default=None, help="test only the first N grains")
     b.add_argument("--out", default=None, help="report folder (default: <folder>/blender_test)")
     b.set_defaults(func=_cmd_blender_test)

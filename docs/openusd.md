@@ -64,6 +64,7 @@ at rest on the ground, the mass as in the pack.
 ## OpenUSD compliance
 
 ```bash
+granulaire generate --preset beach_sand
 python -m granulaire.validate output/beach_sand
 ```
 
