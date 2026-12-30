@@ -35,6 +35,16 @@ def test_every_grain_gets_a_quarter_of_its_smallest_extent(tmp_path):
         assert 1e-6 < gap < 2e-4  # sand: far below the 0.5 mm cap, and far below Newton's 0.1 m
 
 
+def test_contacts_are_as_hard_as_in_the_mujoco_test(tmp_path):
+    folder = write_outputs(generate_scene("rice", shapes=2, copies=1, seed=1), tmp_path)
+    stage = Usd.Stage.Open(str(folder / "granulaire_rice_newton.usda"))
+    for prim in stage.Traverse():
+        collider = prim.HasAPI(UsdPhysics.CollisionAPI) and prim.GetPath() != newton.GROUND
+        for name, value in newton.CONTACT.items():
+            assert prim.HasAttribute(name) == collider
+            assert not collider or tuple(prim.GetAttribute(name).Get()) == value
+
+
 def test_a_collider_without_a_gap_is_refused(tmp_path):
     folder = write_outputs(generate_scene("crushed_gravel", shapes=2, copies=1, seed=1), tmp_path)
     layer = folder / "granulaire_crushed_gravel_newton.usda"
@@ -46,10 +56,12 @@ def test_a_collider_without_a_gap_is_refused(tmp_path):
 
 
 @pytest.mark.parametrize(
-    ("engines", "newton_", "omni"), [("none", 0, 0), ("newton", 1, 0), ("omniphysics", 0, 1)]
+    ("engines", "newton_", "physx", "omni"),
+    [("none", 0, 0, 0), ("newton", 1, 0, 0), ("physx", 0, 1, 0), ("omniphysics", 0, 0, 1)],
 )
-def test_engines_chooses_the_layers(tmp_path, engines, newton_, omni):
+def test_engines_chooses_the_layers(tmp_path, engines, newton_, physx, omni):
     args = ["generate", "--preset", "packing_peanuts", "--count", "2", "--copies", "1"]
     assert main([*args, "--out", str(tmp_path), "--engines", engines]) == 0
     assert len(list(tmp_path.rglob("*_newton.usda"))) == newton_
+    assert len(list(tmp_path.rglob("*_physx.usda"))) == physx
     assert len(list(tmp_path.rglob("*_omniphysics.usd*"))) == omni

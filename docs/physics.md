@@ -26,7 +26,8 @@ Each grain is an implicit volume, meshed with marching cubes:
    by adding the point farthest outside the hull so far, then scaled to the full
    hull's volume. Every engine collides with this same shape: PhysX would
    otherwise rebuild a 64-vertex hull on its own, while MuJoCo and Bullet keep
-   every vertex. Over all presets the collider stays within 2.4 % of the grain's
+   every vertex. PhysX needs it in millimetres as well, which its
+   [layer](openusd.md#physx-layer) gives. Over all presets the collider stays within 2.4 % of the grain's
    size of its full hull (median 1.5 %), with the same volume.
 
 ## Friction and restitution
@@ -164,8 +165,9 @@ rigid-body engines with default settings. Rules of thumb behind the table:
 
 - **Bullet** (PyBullet, Blender) works best with objects larger than ~0.1 m,
   and Blender's default collision margin is 0.04 m.
-- **PhysX** (Isaac Sim, Omniverse) uses a default `contactOffset` of 0.02 m
-  per shape at metric scale, so two shapes are treated as touching from ~4 cm.
+- **PhysX** (Isaac Sim, Omniverse) deforms a hull of a few millimetres written
+  in metres and turns the finest sand into cubes of 1 mm: open the
+  [PhysX layer](openusd.md#physx-layer) instead of the file.
 - **Tunnelling**: at 60 Hz, a grain falling at 1–2 m/s travels 1.7–3.3 cm per
   step and can pass through surfaces smaller than that without CCD or substeps.
 - **Mass ratio**: iterative solvers become unstable when very light grains

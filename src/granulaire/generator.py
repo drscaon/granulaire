@@ -363,8 +363,7 @@ def write_outputs(scene: Scene, out_root: str | Path = "output", engines=ENGINES
     prototype table and the mesh archive. Returns the folder.
 
     engines: the engine layers written beside the file, among ENGINES (contract, section 9);
-    Granulaire writes "newton" always and "omniphysics" for deformable presets, and has nothing
-    for "physx"."""
+    Granulaire writes "newton" and "physx" always and "omniphysics" for deformable presets."""
     unknown = set(engines) - set(ENGINES)
     if unknown:
         raise ValueError(f"unknown engine {sorted(unknown)[0]!r}; expected some of {', '.join(ENGINES)}")
@@ -386,17 +385,19 @@ def write_outputs(scene: Scene, out_root: str | Path = "output", engines=ENGINES
     )
 
     # what makes peanuts and tomatoes deformable is a layer over the file (omniphysics.py)
-    from . import newton, omniphysics
+    from . import newton, omniphysics, physx
 
     if scene.deformable and "omniphysics" in engines:
         omniphysics.write_overlay(usd_path, scene.preset, protos, states)
     else:
         omniphysics.overlay_path(usd_path).unlink(missing_ok=True)
-    # what Newton needs and cannot guess (contact gaps): a layer over the file (newton.py)
-    if "newton" in engines:
-        newton.write_overlay(usd_path)
-    else:
-        newton.overlay_path(usd_path).unlink(missing_ok=True)
+    # what Newton (contacts sized to the grains) and PhysX (hulls it does not deform) need and cannot
+    # guess: a layer over the file for each (newton.py, physx.py)
+    for name, engine in (("newton", newton), ("physx", physx)):
+        if name in engines:
+            engine.write_overlay(usd_path)
+        else:
+            engine.overlay_path(usd_path).unlink(missing_ok=True)
 
     keys = list(protos[0]["metrics"].keys())
     with open(out / "prototype_metrics.csv", "w", newline="") as f:
