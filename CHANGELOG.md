@@ -6,6 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed values
+
+- 60 of the 2,400 grains of the default draw (glass beads apart), in 17 presets, have another mesh: their measured axes move by up to 4 % and their angularity by up to 10 %. Volumes and masses do not change. Glass beads: the intermediate and short axes move by up to 0.1 %. The positions in a scene follow its largest grain.
+
+### Fixed
+
+- The same seed gives the same grain on every processor. Processors round the last bit of a sine or a power differently, and that bit could add a step to the grid on which a flat or long grain is meshed, which moved its whole mesh by half a step: about 3 % of the grains could come out otherwise on another machine, or with another version of NumPy. The same bit chose the axes along which a glass bead, an exact sphere, is measured, and the points of its collider. With the oldest and the newest packages Granulaire accepts, 1,625 grains of the 25 presets now have the same values to the last digit of the tables. A new test makes every preset a second time with another rounding.
+- One rock in 160 of `marble_chips`, `railway_ballast`, `iron_ore` and `coal` had a hole in its surface, where a lump reached the edge of that grid. The grid now grows until the surface is closed.
+
 ## [0.11.0b1] - 2026-12-30 (beta)
 
 ### Added
