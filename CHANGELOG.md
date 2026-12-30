@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.0b1] - 2026-12-30 (beta)
+
 ### Added
 
 - A PhysX layer, `granulaire_<preset>_physx.usda` (Isaac Sim, Isaac Lab's PhysX backend): the grains' hulls in millimetres under a scale of 0.001, the same shapes in the world. In metres PhysX drops up to 0.7 mm of a hull, and NVIDIA's importer turns a grain smaller than half a millimetre into a cube of 1 mm (24 of 24 shapes of dune sand, 20 of lunar regolith, 12 of beach sand). `--engines physx`, which wrote nothing, now writes it, and it is in the default. `python -m granulaire.physx` checks it. Run in the open-source PhysX SDK on CPU: 200 grains of each of the 25 presets stay on the ground and come to rest at 1/240 s.
