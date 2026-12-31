@@ -6,7 +6,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [1.0.0] - 2027-01-06
+## [1.0.0] - 2027-01-08
 
 First stable version. From here on, the same version, preset, seed and options give the same drawn and measured values, and a release that changes them for an existing preset and seed raises the major version ([what 1.0 promises](https://github.com/drscaon/primvaria/blob/main/docs/stability.md)). Apart from the contract version they state, a thicker ground and the grains under *Changed values*, the files are those of 0.11.0b1.
 
@@ -15,20 +15,29 @@ First stable version. From here on, the same version, preset, seed and options g
 - Files state `primvaria:contract = "1"`: the [contract](https://github.com/drscaon/primvaria/blob/main/docs/contract.md) is no longer a candidate, and its rules are the same. Requires primvaria-contract 1.x.
 - The ground is 25 cm thick instead of 2 cm, its top still at z = 0 (primvaria-contract 1.0.0): grains that fell 0.6 to 0.9 m passed through 2 cm in one step of 1/120 s, in engines without continuous collision.
 
+### Fixed
+
+- `generate --simready` writes the grain's hull in millimetres under a scale of 0.001, the same shape: in metres PhysX drops up to 0.7 mm of a hull, and NVIDIA's importer turns a grain smaller than half a millimetre into a cube of 1 mm. A second run in the same folder no longer fails on the files of the first (primvaria-contract 1.0.0).
+
+### Documentation
+
+- README: what a version promises, and how to keep an evaluation comparable.
+- New logo, shared by the five projects of Primvaria: a graduated ring that holds what the project makes, in 3D in the README and flat for small sizes (`docs/images/`).
+
+## [0.11.0b2] - 2026-12-31 (beta)
+
 ### Changed values
 
 - 60 of the 2,400 grains of the default draw (glass beads apart), in 17 presets, have another mesh: their measured axes move by up to 4 % and their angularity by up to 10 %. Volumes and masses do not change. Glass beads: the intermediate and short axes move by up to 0.1 %. The positions in a scene follow its largest grain.
 
 ### Fixed
 
-- `generate --simready` writes the grain's hull in millimetres under a scale of 0.001, the same shape: in metres PhysX drops up to 0.7 mm of a hull, and NVIDIA's importer turns a grain smaller than half a millimetre into a cube of 1 mm. A second run in the same folder no longer fails on the files of the first (primvaria-contract 1.0.0).
 - The same seed gives the same grain on every processor. Processors round the last bit of a sine or a power differently, and that bit could add a step to the grid on which a flat or long grain is meshed, which moved its whole mesh by half a step: about 3 % of the grains could come out otherwise on another machine, or with another version of NumPy. The same bit chose the axes along which a glass bead, an exact sphere, is measured, and the points of its collider. With the oldest and the newest packages Granulaire accepts, 1,625 grains of the 25 presets now have the same values to the last digit of the tables. A new test makes every preset a second time with another rounding.
 - One rock in 160 of `marble_chips`, `railway_ballast`, `iron_ore` and `coal` had a hole in its surface, where a lump reached the edge of that grid. The grid now grows until the surface is closed.
 - A folder that does not exist is named, with the command that writes it, where `render`, `render-moisture`, `render-gallery`, `sim-test` and `blender-test` showed an error of Python or OpenUSD.
 
 ### Documentation
 
-- README: what a version promises, and how to keep an evaluation comparable.
 - The examples of the pages run as they are, in the order of the page, from an empty folder: the README's `render` commands asked for a pack it had not generated, as did docs/openusd.md. CI runs them on every commit.
 
 ## [0.11.0b1] - 2026-12-30 (beta)

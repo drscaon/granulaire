@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drscaon/granulaire/main/docs/images/logo-dark.svg">
-    <img alt="Granulaire" src="https://raw.githubusercontent.com/drscaon/granulaire/main/docs/images/logo.svg" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drscaon/granulaire/main/docs/images/logo-3d-dark.png">
+    <img alt="Granulaire" src="https://raw.githubusercontent.com/drscaon/granulaire/main/docs/images/logo-3d.png" width="618">
   </picture>
 </h1>
 
@@ -224,7 +224,7 @@ Conventions and continuous integration: [Development](https://github.com/drscaon
 
 [MIT](https://github.com/drscaon/granulaire/blob/main/LICENSE) © 2026 Daniel Régis Sarmento Caon
 
-The logo is set in IBM Plex Sans (SIL Open Font License 1.1), outlined into
+The wordmark is set in Archivo (SIL Open Font License 1.1), outlined into
 paths, so it displays without the font installed.
 
 ---
