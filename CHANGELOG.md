@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.0b2] - 2026-12-31 (beta)
+
 ### Changed values
 
 - 60 of the 2,400 grains of the default draw (glass beads apart), in 17 presets, have another mesh: their measured axes move by up to 4 % and their angularity by up to 10 %. Volumes and masses do not change. Glass beads: the intermediate and short axes move by up to 0.1 %. The positions in a scene follow its largest grain.
