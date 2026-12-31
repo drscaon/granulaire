@@ -21,6 +21,7 @@ First stable version. From here on, the same version, preset, seed and options g
 
 ### Fixed
 
+- `generate --simready` writes the grain's hull in millimetres under a scale of 0.001, the same shape: in metres PhysX drops up to 0.7 mm of a hull, and NVIDIA's importer turns a grain smaller than half a millimetre into a cube of 1 mm. A second run in the same folder no longer fails on the files of the first (primvaria-contract 1.0.0).
 - The same seed gives the same grain on every processor. Processors round the last bit of a sine or a power differently, and that bit could add a step to the grid on which a flat or long grain is meshed, which moved its whole mesh by half a step: about 3 % of the grains could come out otherwise on another machine, or with another version of NumPy. The same bit chose the axes along which a glass bead, an exact sphere, is measured, and the points of its collider. With the oldest and the newest packages Granulaire accepts, 1,625 grains of the 25 presets now have the same values to the last digit of the tables. A new test makes every preset a second time with another rounding.
 - One rock in 160 of `marble_chips`, `railway_ballast`, `iron_ore` and `coal` had a hole in its surface, where a lump reached the edge of that grid. The grid now grows until the surface is closed.
 - A folder that does not exist is named, with the command that writes it, where `render`, `render-moisture`, `render-gallery`, `sim-test` and `blender-test` showed an error of Python or OpenUSD.
