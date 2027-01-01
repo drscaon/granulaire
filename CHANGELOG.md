@@ -22,7 +22,13 @@ First stable version. From here on, the same version, preset, seed and options g
 ### Documentation
 
 - README: what a version promises, and how to keep an evaluation comparable.
+
+## [0.11.0b3] - 2027-01-01 (beta)
+
+### Documentation
+
 - New logo, shared by the five projects of Primvaria: a graduated ring that holds what the project makes, in 3D in the README and flat for small sizes (`docs/images/`).
+- README: the opening paragraph names Isaac Lab and PhysX, where every preset is run too, beside MuJoCo and Blender.
 
 ## [0.11.0b2] - 2026-12-31 (beta)
 

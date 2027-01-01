@@ -23,7 +23,8 @@ simulation (reinforcement learning, virtual test campaigns, sim-to-real) need
 ground that looks and behaves like the real thing, not perfect spheres, and
 perception models need synthetic images with exact ground truth. Every preset is
 checked in **MuJoCo** and in **Blender** (a pile of grains, read back from the
-file) and passes OpenUSD's own validators. Everything
+file), in **Isaac Lab** (a different grain in each environment) and in
+**PhysX**, the engine of Isaac Sim, and passes OpenUSD's own validators. Everything
 can run on CPU; see [Physics limits by grain size](https://github.com/drscaon/granulaire/blob/main/docs/physics.md#physics-limits-by-grain-size)
 for what current engines can simulate.
 
